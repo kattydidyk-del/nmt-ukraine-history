@@ -57,6 +57,16 @@ function App(){
             <div className="study-card-inner"><div className="card-tag">{lessonCards[card].tag}</div><h2>{lessonCards[card].title}</h2><p>{lessonCards[card].body}</p><div className="key-note"><b>ЗАПАМ’ЯТАЙ</b><p>{lessonCards[card].note}</p></div></div>
             <div className="card-footer"><span>Гортай картки свайпом або кнопками</span><div><button onClick={()=>moveCard(-1)} disabled={card===0}>←</button><button onClick={()=>moveCard(1)} disabled={card===lessonCards.length-1}>→</button></div></div>
           </article>
+          <div className="lesson-reference-grid">
+            {[
+              ["Ключові дати",lessonModules[activeTopic.id]?.keyDates,"date"],
+              ["Історичні постаті",lessonModules[activeTopic.id]?.people,"person"],
+              ["Терміни",lessonModules[activeTopic.id]?.terms,"term"],
+              ["Орієнтуйся на карті",lessonModules[activeTopic.id]?.maps,"map"],
+              ["Пам’ятки",lessonModules[activeTopic.id]?.monuments,"monument"]
+            ].filter(([,items])=>items?.length).map(([heading,items,type])=><section className="lesson-reference-card" key={heading}><h3>{heading}</h3>{items.map((item,i)=><div className="reference-item" key={i}><b>{item[0]||item.title}</b><p>{item[1]||item.description}</p></div>)}</section>)}
+          </div>
+          <div className="lesson-sources"><span>Джерела для перевірки</span>{(lessonModules[activeTopic.id]?.sources||[]).map(url=><a href={url} target="_blank" rel="noreferrer" key={url}>{new URL(url).hostname}</a>)}</div>
           <div className="lesson-bottom"><span>{card===lessonCards.length-1?'Ти переглянула всі картки цієї добірки.':'Наступна картка відкриває новий короткий блок.'}</span><button className="primary-btn" onClick={()=>card<lessonCards.length-1?moveCard(1):markDone(activeTopic.id)}>{card<lessonCards.length-1?'Наступна картка':'Позначити тему пройденою'} <ChevronRight size={17}/></button></div>
         </>:<div className="feature-card lesson-placeholder"><div className="eyebrow">МОДУЛЬ У РОЗРОБЦІ</div><h2>Матеріал цієї теми ще готується</h2><p>Тема вже внесена до структури офіційної програми. Ми додамо до неї короткі навчальні картки, дати, персоналії, терміни, карти, пам’ятки та посилання на джерела після перевірки матеріалу.</p><div className="module-checklist"><span>Теорія та картки</span><span>Дати й історичні постаті</span><span>Терміни та поняття</span><span>Карти й культурні пам’ятки</span><span>Тренувальні завдання</span></div></div>}
       </section> : <div className="content">
