@@ -1,31 +1,6 @@
 import { useMemo, useState } from 'react';
+import { topics, lessonModules } from './data/topics.js';
 import { BookOpen, Map, Landmark, CalendarDays, ClipboardList, BarChart3, Search, ChevronRight, ArrowUpRight, GraduationCap, Menu, X, Clock3, Sparkles, CheckCircle2 } from 'lucide-react';
-
-const topics = [
-  ['Вступ. Стародавня історія України','Первісні люди, археологічні культури, кіммерійці, скіфи, сармати, античні міста й слов’яни.','Стародавня історія'],
-  ['Виникнення та становлення Русі-України','Розселення східних слов’ян, утворення Русі, перші князі та розвиток держави.','Київська Русь'],
-  ['Русь-Україна за наступників Ярослава Мудрого','Політична роздробленість, князівства та боротьба за Київ.','Київська Русь'],
-  ['Галицько-Волинська держава','Роман Мстиславич, Данило Романович і роль держави в історії Русі.','Середньовіччя'],
-  ['Українські землі у складі іноземних держав','Литва, Польща, Угорщина, Молдавія та Кримське ханство.','Середньовіччя'],
-  ['Українські землі в XVI ст.','Люблінська унія, Берестейська унія, братства та культура.','Ранньомодерна доба'],
-  ['Українські землі в першій половині XVII ст.','Козацтво, Запорозька Січ, морські походи та повстання.','Козацька доба'],
-  ['Національно-визвольна війна середини XVII ст.','Події, постаті й державотворчі процеси 1648–1657 років.','Козацька доба'],
-  ['Козацька Україна наприкінці XVII — у XVIII ст.','Руїна, гетьманщина, Мазепа, ліквідація автономії та Запорозької Січі.','Козацька доба'],
-  ['Українські землі у складі Російської та Австрійської імперій','Соціальні зміни, модернізація, національне відродження.','XIX століття'],
-  ['Культура України кінця XVIII — першої половини XIX ст.','Освіта, література, мистецтво й перші осередки національного руху.','XIX століття'],
-  ['Українські землі в другій половині XIX ст.','Реформи, громадівський рух, політика імперій та культурне життя.','XIX століття'],
-  ['Україна на початку XX ст.','Політичні партії, революція 1905–1907 років і Перша світова війна.','XX століття'],
-  ['Українська революція 1917–1921 років','Центральна Рада, Гетьманат, Директорія, ЗУНР і боротьба за державність.','Українська революція'],
-  ['Встановлення комуністичного тоталітарного режиму','Радянська влада, НЕП, індустріалізація, колективізація та Голодомор.','Радянська Україна'],
-  ['Західноукраїнські землі в міжвоєнний період','Політика Польщі, Румунії та Чехословаччини, український рух.','Міжвоєнний період'],
-  ['Україна під час Другої світової війни','Окупаційні режими, рух Опору, вигнання нацистських військ.','Друга світова'],
-  ['Повоєнна відбудова та розвиток УРСР','Радянізація, голод 1946–1947 років, культура та суспільство.','Радянська Україна'],
-  ['Україна в умовах десталінізації','Хрущовська відлига, шістдесятники, дисидентський рух.','Радянська Україна'],
-  ['Україна в період загострення кризи радянської системи','Застій, русифікація, правозахисний рух і дисиденти.','Радянська Україна'],
-  ['Відновлення незалежності України','Перебудова, Народний рух, Декларація про суверенітет і Акт незалежності.','Незалежність'],
-  ['Становлення України як незалежної держави','Конституція, державні символи, економічні та політичні трансформації.','Незалежність'],
-  ['Творення нової України','Помаранчева революція, Революція гідності, російська агресія.','Сучасна Україна']
-].map((t,i)=>({id:i+1,title:t[0],description:t[1],period:t[2]}));
 
 const nav = [
   {id:'course',label:'Навчання',icon:BookOpen},
@@ -34,14 +9,6 @@ const nav = [
   {id:'dates',label:'Дати й постаті',icon:CalendarDays},
   {id:'tests',label:'Тестування',icon:ClipboardList},
   {id:'progress',label:'Мій прогрес',icon:BarChart3}
-];
-
-const lessonCards = [
-  {tag:'ОРІЄНТИР',title:'Стародавня історія України',body:'Період від появи найдавніших людей на території України до формування ранньослов’янських спільнот.',note:'Головна ідея: археологічні культури допомагають відтворити життя людей, коли письмових джерел ще не було.'},
-  {tag:'ПЕРШІ ЛЮДИ',title:'Королево — одна з найдавніших стоянок',body:'Стоянка Королево розташована на Закарпатті. Її матеріали свідчать про дуже ранню присутність людей на території сучасної України.',note:'Запам’ятай географічну прив’язку: Королево — Закарпаття.'},
-  {tag:'НЕОЛІТИЧНА РЕВОЛЮЦІЯ',title:'Перехід до відтворювального господарства',body:'Люди поступово почали займатися землеробством і скотарством, переходити до осілого способу життя, виготовляти кераміку.',note:'Неоліт — важливий перехід у способі господарювання, а не просто поява нового знаряддя.'},
-  {tag:'ТРИПІЛЬСЬКА КУЛЬТУРА',title:'Землероби та великі поселення',body:'Трипільська культура існувала в енеоліті на землях сучасної України, Молдови та Румунії. Відома розписною керамікою та великими поселеннями.',note:'Не ототожнюй археологічну культуру з доведеною назвою народу.'},
-  {tag:'КЛЮЧОВЕ РОЗРІЗНЕННЯ',title:'Кіммерійці, скіфи, сармати',body:'Це кочові іраномовні спільноти, які в різні періоди панували в степах Північного Причорномор’я. Для кожної важливо знати послідовність і характерні риси.',note:'Вчи їх у часовій послідовності: кіммерійці → скіфи → сармати.'}
 ];
 
 function App(){
@@ -57,6 +24,7 @@ function App(){
   const filtered=useMemo(()=>topics.filter(t=>(t.title+' '+t.description+' '+t.period).toLowerCase().includes(query.toLowerCase())),[query]);
   const setPage=(id)=>{setSection(id);setMenuOpen(false);setActiveTopic(null)};
   const progress=JSON.parse(localStorage.getItem('nmt-progress')||'{}');
+  const lessonCards=activeTopic?(lessonModules[activeTopic.id]?.cards??[]):[];
   const markDone=(id)=>{const next={...progress,[id]:true};localStorage.setItem('nmt-progress',JSON.stringify(next));setActiveTopic(null)};
   const openLesson=(topic)=>{setActiveTopic(topic);setCard(0);setFullscreen(false)};
   const closeLesson=()=>setActiveTopic(null);
@@ -83,12 +51,14 @@ function App(){
       {activeTopic? <section className={'lesson-view '+(fullscreen?'is-fullscreen':'')}>
         <div className="lesson-top"><button className="back-link" onClick={closeLesson}>← До всіх тем</button><span>ТЕМА {String(activeTopic.id).padStart(2,'0')} / 32</span><button className="expand-btn" onClick={()=>setFullscreen(v=>!v)}>{fullscreen?'Згорнути':'На весь екран'} ↗</button></div>
         <div className="lesson-heading"><div className="eyebrow">НАВЧАЛЬНИЙ МОДУЛЬ</div><h1>{activeTopic.title}</h1><p>{activeTopic.description}</p></div>
-        <div className="card-progress"><span>КАРТКА {card+1} З {lessonCards.length}</span><div>{lessonCards.map((_,i)=><i className={i<=card?'filled':''} key={i}/>)}</div></div>
-        <article className="study-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <div className="study-card-inner"><div className="card-tag">{lessonCards[card].tag}</div><h2>{lessonCards[card].title}</h2><p>{lessonCards[card].body}</p><div className="key-note"><b>ЗАПАМ’ЯТАЙ</b><p>{lessonCards[card].note}</p></div></div>
-          <div className="card-footer"><span>Гортай картки свайпом або кнопками</span><div><button onClick={()=>moveCard(-1)} disabled={card===0}>←</button><button onClick={()=>moveCard(1)} disabled={card===lessonCards.length-1}>→</button></div></div>
-        </article>
-        <div className="lesson-bottom"><span>{card===lessonCards.length-1?'Ти переглянула всі картки цієї добірки.':'Наступна картка відкриває новий короткий блок.'}</span><button className="primary-btn" onClick={()=>card<lessonCards.length-1?moveCard(1):markDone(activeTopic.id)}>{card<lessonCards.length-1?'Наступна картка':'Позначити тему пройденою'} <ChevronRight size={17}/></button></div>
+        {lessonCards.length>0?<>
+          <div className="card-progress"><span>КАРТКА {card+1} З {lessonCards.length}</span><div>{lessonCards.map((_,i)=><i className={i<=card?'filled':''} key={i}/>)}</div></div>
+          <article className="study-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div className="study-card-inner"><div className="card-tag">{lessonCards[card].tag}</div><h2>{lessonCards[card].title}</h2><p>{lessonCards[card].body}</p><div className="key-note"><b>ЗАПАМ’ЯТАЙ</b><p>{lessonCards[card].note}</p></div></div>
+            <div className="card-footer"><span>Гортай картки свайпом або кнопками</span><div><button onClick={()=>moveCard(-1)} disabled={card===0}>←</button><button onClick={()=>moveCard(1)} disabled={card===lessonCards.length-1}>→</button></div></div>
+          </article>
+          <div className="lesson-bottom"><span>{card===lessonCards.length-1?'Ти переглянула всі картки цієї добірки.':'Наступна картка відкриває новий короткий блок.'}</span><button className="primary-btn" onClick={()=>card<lessonCards.length-1?moveCard(1):markDone(activeTopic.id)}>{card<lessonCards.length-1?'Наступна картка':'Позначити тему пройденою'} <ChevronRight size={17}/></button></div>
+        </>:<div className="feature-card lesson-placeholder"><div className="eyebrow">МОДУЛЬ У РОЗРОБЦІ</div><h2>Матеріал цієї теми ще готується</h2><p>Тема вже внесена до структури офіційної програми. Ми додамо до неї короткі навчальні картки, дати, персоналії, терміни, карти, пам’ятки та посилання на джерела після перевірки матеріалу.</p><div className="module-checklist"><span>Теорія та картки</span><span>Дати й історичні постаті</span><span>Терміни та поняття</span><span>Карти й культурні пам’ятки</span><span>Тренувальні завдання</span></div></div>}
       </section> : <div className="content">
         {section==='course'&&<><div className="hero"><div><div className="eyebrow">ТВОЯ ПІДГОТОВКА ДО НМТ · 2027</div><h1>Історія — це не<br/><em>зазубрювання.</em></h1><p>Розклади великий курс на зрозумілі частини. Вчи, перевіряй себе й повертайся до складного.</p><div className="hero-stats"><div><b>32</b><span>теми програми</span></div><div><b>4</b><span>формати завдань</span></div><div><b>1</b><span>система прогресу</span></div></div></div><div className="hero-art"><div className="art-circle"/><div className="art-label"><span>ІСТОРІЯ</span><b>УКРАЇНИ</b><small>від давнини до сьогодення</small></div><div className="art-stamp">НМТ<br/>2027</div></div></div>
           <div className="section-head"><div><div className="eyebrow">МАРШРУТ НАВЧАННЯ</div><h2>Теми курсу</h2><p>Обирай тему й проходь її у власному темпі.</p></div><div className="searchbox"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Знайти тему..."/></div></div>
